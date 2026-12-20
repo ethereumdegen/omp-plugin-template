@@ -1,0 +1,27 @@
+name: Check
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check and build the Rust companion
+        run: |
+          cargo fmt --check
+          cargo test --locked
+          cargo build --locked
+      - name: Install pinned OMP
+        run: |
+          curl --fail --silent --show-error --location \
+            https://github.com/can1357/oh-my-pi/releases/download/v19.7.0/omp-linux-x64 \
+            --output "$RUNNER_TEMP/omp"
+          echo "105989583211dddb13a9c56c0e671f380e33f15ab7f7e4a04250e7eaa441a216  $RUNNER_TEMP/omp" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/omp"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Smoke-test plugin linking and command execution
+        run: python3 tests/smoke.py

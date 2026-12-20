@@ -1,0 +1,10 @@
+{
+  "name": "omp-plugin-template",
+  "version": "0.1.0",
+  "description": "An Oh My Pi plugin starter with a Rust companion binary.",
+  "license": "MIT",
+  "files": ["src/index.ts"],
+  "omp": {
+    "extensions": ["./src/index.ts"]
+  }
+}
